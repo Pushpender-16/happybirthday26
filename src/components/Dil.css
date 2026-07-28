@@ -1,0 +1,341 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+ :root {
+    --pink:   #ff6b9d;
+    --rose:   #ff4081;
+    --purple: #9c27b0;
+    --gold:   #ffd700;
+    --dark:   #1a0a2e;
+    --card:   rgba(255,255,255,0.06);
+  } 
+
+  html { scroll-behavior: smooth; }
+
+  /* body {
+    min-height: 100vh;
+    background: var(--dark);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  } */
+
+  /* ── Stars background ── */
+  #stars-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── Confetti canvas ── */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  /* ── Page wrapper ── */
+  .page {
+    position: relative;
+    z-index: 10;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  /* ── Top badge ── */
+  .top-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .badge-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255,107,157,0.4));
+  }
+
+  .badge-line.right {
+    background: linear-gradient(to left, transparent, rgba(255,107,157,0.4));
+  }
+
+  .badge-text {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--pink);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── Number hero ── */
+  .number-hero {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.8s ease 0.1s both;
+  }
+
+  .number-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(100px, 22vw, 160px);
+    font-weight: 700;
+    line-height: 0.9;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--pink) 50%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 40px rgba(255,107,157,0.3));
+    display: block;
+  }
+
+  .number-th {
+    font-size: clamp(20px, 5vw, 32px);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: rgba(255,215,0,0.7);
+    letter-spacing: 0.06em;
+    display: block;
+    margin-top: -8px;
+  }
+
+  /* ── Main title ── */
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 7vw, 52px);
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+    animation: fadeDown 0.8s ease 0.2s both;
+  }
+
+  .main-title .highlight {
+    background: linear-gradient(135deg, var(--pink), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Decoration dots ── */
+  .dots-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 1rem 0 2rem;
+    animation: fadeDown 0.8s ease 0.3s both;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+    opacity: 0.4;
+  }
+
+  .dot.big {
+    width: 10px;
+    height: 10px;
+    opacity: 1;
+    background: var(--gold);
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,107,157,0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 1.25rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.3s, transform 0.3s;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .card:hover {
+    border-color: rgba(255,107,157,0.5);
+    transform: translateY(-4px);
+  }
+
+  .card-icon-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .card-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,107,157,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .card-tag {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+    font-weight: 500;
+  }
+
+  /* ── English wish ── */
+  .english-wish {
+    font-size: clamp(14px, 2.2vw, 16px);
+    color: rgba(255,255,255,0.82);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  .english-wish em {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* ── Poem card ── */
+  .poem-card {
+    border-left: 3px solid var(--pink);
+    border-radius: 0 20px 20px 0;
+  }
+
+  .poem-text {
+    font-family: 'Noto Serif Devanagari', 'Playfair Display', serif;
+    font-size: clamp(14px, 2.2vw, 16px);
+    color: rgba(255,255,255,0.88);
+    line-height: 2;
+    font-weight: 400;
+  }
+
+  .poem-text .stanza {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .poem-text .stanza:last-child { margin-bottom: 0; }
+
+  .poem-text .italic-line {
+    font-style: italic;
+    color: rgba(255,215,0,0.85);
+  }
+
+  .poem-text .bold-line {
+    font-weight: 500;
+    color: #fff;
+    font-size: 1.05em;
+  }
+
+  /* ── Highlighted ending ── */
+  .ending-box {
+    background: linear-gradient(135deg, rgba(255,107,157,0.12), rgba(156,33,176,0.12));
+    border: 1px solid rgba(255,107,157,0.3);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+
+  .ending-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(15px, 2.5vw, 18px);
+    font-style: italic;
+    color: #fff;
+    line-height: 1.6;
+  }
+
+  .ending-quote strong {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 700;
+    font-size: 1.05em;
+  }
+
+  /* ── Bottom footer ── */
+  .footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    animation: fadeUp 0.8s ease 0.8s both;
+  }
+
+  .footer-from {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-from strong {
+    color: rgba(255,255,255,0.65);
+    font-weight: 500;
+  }
+
+  .footer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--pink);
+    background: rgba(255,107,157,0.1);
+    border: 1px solid rgba(255,107,157,0.3);
+    border-radius: 100px;
+    padding: 5px 14px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .footer-pill:hover {
+    background: rgba(255,107,157,0.2);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.35s; }
+  .card:nth-child(2) { animation-delay: 0.5s; }
+  .card:nth-child(3) { animation-delay: 0.65s; }
+
+  /* ── Heart float ── */
+  .floating-heart {
+    position: fixed;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 40;
+    animation: floatUp 3s ease forwards;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(0) rotate(-10deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(10deg); opacity: 0; }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 500px) {
+    .page { padding: 2rem 1rem 3rem; }
+    .card { padding: 1.25rem; }
+  }

@@ -1,0 +1,11 @@
+/* डिफ़ॉल्ट स्टाइल */
+.animated-element {
+  background-color: lightblue;
+  transition: background-color 0.3s ease;
+}
+
+/* हॉवर पर एनिमेट करें */
+.animated-element:hover {
+  background-color: lightcoral;
+}
+

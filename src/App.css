@@ -1,0 +1,21 @@
+.line{
+  color: antiquewhite;
+  text-align: center;
+  padding: 10px;margin: 10px auto;
+  width: 100%;
+  max-width: 320px;
+}
+
+.gallery-wrap{
+  height: 600px;
+  position: relative;
+}
+
+@media (max-width: 768px){
+  .gallery-wrap{ height: 420px; }
+}
+
+@media (max-width: 480px){
+  .gallery-wrap{ height: 320px; }
+}
+

@@ -1,0 +1,371 @@
+body {
+  background: #000;
+  margin: 0;
+  font-family: sans-serif;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  z-index: 999;
+
+  width: 100%;
+  height: 90px;
+
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+
+
+}
+
+/* UL */
+ul {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 40px;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* LI */
+.li {
+  list-style: none;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 17px;
+  font-weight: 500;
+
+}
+
+a:hover {
+  color: cyan;
+  transform: translateY(-2px);
+}
+
+/* LINKS */
+a {
+  text-decoration: none;
+  color: white;
+}
+
+/* LOGO */
+.lg {
+  color: rgb(227, 233, 233);
+
+  background: rgba(255, 255, 255, 0.08);
+
+  width: 180px;
+  height: 50px;
+margin-left: 30px;
+  border-radius: 28px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.08);
+}
+
+/* MENU */
+.l {
+  color: rgb(227, 233, 233);
+
+  background: rgba(255, 255, 255, 0.08);
+  margin-left: 170px;
+  width: 500px;
+  height: 50px;
+
+  border-radius: 28px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.05);
+}
+
+/* BUTTON CONTAINER */
+.b {
+
+
+  width: 340px;
+  height: 55px;
+  padding: 8px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  border-radius: 28px;
+}
+
+/* MENU CONTAINER */
+.menu-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* MENU BUTTON */
+.menu-btn {
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+/* .menu-btn:hover {
+  transform: scale(1.15) rotateZ(10deg);
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2));
+  border-color: rgba(0, 255, 255, 0.6);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+}
+
+.menu-btn.active {
+  background: linear-gradient(135deg, rgba(0, 255, 255, 0.3), rgba(255, 0, 255, 0.3));
+  border-color: rgba(0, 255, 255, 0.8);
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.5);
+} */
+
+
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+  }
+
+  50% {
+    transform: scale(1.3);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 1);
+  }
+}
+
+/* HAMBURGER ICON */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hamburger .line {
+  width: 26px;
+  height: 3.5px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.menu-btn.active .line1 {
+  transform: rotate(45deg) translateY(12px);
+}
+
+.menu-btn.active .line2 {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.menu-btn.active .line3 {
+  transform: rotate(-45deg) translateY(-12px);
+}
+
+/* DROPDOWN MENU */
+.dropdown-menu {
+  position: absolute;
+  top: 85px;
+  right: -20px;
+  background: rgba(10, 10, 20, 0.95);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(0, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 8px 0;
+  min-width: 200px;
+  z-index: 1000;
+
+  animation: slideDownMenu 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideDownMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MENU ITEM */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 20px;
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.line{
+  margin-left: 4px;
+}
+
+.menu-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: linear-gradient(180deg, #00ffff, #ff00ff);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+
+.menu-item:hover::before {
+  transform: scaleY(1);
+}
+
+.menu-item .icon {
+  font-size: 18px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.menu-item .label {
+  flex: 1;
+}
+
+.menu-item:hover {
+  background: rgba(0, 255, 255, 0.15);
+  color: cyan;
+  padding-left: 25px;
+  box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+.menu-item:hover .icon {
+  transform: scale(1.3) rotate(10deg);
+}
+
+/* BUTTON */
+.btn {
+  color: white;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  width: 95px;
+  height: 38px;
+
+  cursor: pointer;
+  outline: none;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  border-radius: 28px;
+
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: cyan;
+  color: black;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 0 20px cyan;
+}
+
+/* ===================================================
+   RESPONSIVE — mobile / tablet / laptop / large monitor
+=================================================== */
+
+/* Tablet and below: shrink the pill widths so nothing overflows */
+@media (max-width: 1024px){
+  nav{
+    justify-content: space-between;
+    padding: 0 20px;
+    gap: 12px;
+  }
+
+  .l{
+    margin-left: 0;
+    width: auto;
+    max-width: 45vw;
+    padding: 0 16px;
+  }
+
+  ul{
+    gap: 20px;
+  }
+
+  .b{
+    width: auto;
+  }
+}
+
+/* Mobile: hide the Home/About/Contact pill (dead links) and rely on
+   the hamburger menu for real navigation, so the bar never overflows */
+@media (max-width: 640px){
+  nav{
+    height: 70px;
+    padding: 0 14px;
+  }
+
+  nav img{
+    width: 90px !important;
+  }
+
+  .l{
+    display: none;
+  }
+
+  .menu-btn{
+    width: 48px;
+    height: 48px;
+  }
+
+  .dropdown-menu{
+    right: -10px;
+    min-width: 170px;
+  }
+}

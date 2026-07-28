@@ -1,0 +1,63 @@
+.gif1{
+padding-left: 100px;
+
+}
+.gif2{
+padding-right: 100px;
+
+}
+.gift{
+
+margin-top: 140px;
+
+}
+
+/* बॉक्स की शुरुआती बनावट और पोजीशन */
+.box {
+  
+  display: flex;
+ justify-content: center;
+  flex-wrap: wrap;
+
+  animation: moveFromTop 1s ease-out forwards;
+}
+
+.box img,
+.gift-row img{
+  max-width: 100%;
+  height: auto;
+}
+
+.gift-c2{
+  max-width: 45vw;
+  height: auto;
+}
+
+@media (max-width: 640px){
+  .gif1{ padding-left: 20px; }
+  .gif2{ padding-right: 20px; }
+  .gift{ margin-top: 60px; }
+}
+
+@media (max-width: 480px){
+  .gif1, .gif2{
+    padding: 0;
+    width: 45vw !important;
+  }
+  .gift{
+    width: 40vw !important;
+    height: auto !important;
+  }
+}
+
+/* @keyframes का उपयोग कर ऊपर से नीचे का सफर तय करना */
+@keyframes moveFromTop {
+  0% {
+    opacity: 0;            /* शुरुआत में गायब रहेगा */
+    transform: translateY(-100px); /* 100 पिक्सल ऊपर रहेगा */
+  }
+  100% {
+    opacity: 1;            /* पूरी तरह दिखने लगेगा */
+    transform: translateY(0);    /* अपनी सही जगह पर आ जाएगा */
+  }
+}
