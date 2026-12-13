@@ -72,7 +72,7 @@ const Camera = () => {
         )}
 
         <div style={{ marginTop: "40px" }}>
-          {!cameraActive ? (
+          {/* {!cameraActive ? (
             <button
               onClick={openCamera}
               style={{
@@ -88,8 +88,8 @@ const Camera = () => {
               }}
             >
               📷 Open Camera
-            </button>
-          ) : (
+            </button> */}
+          {/* ) : (
             <button
               onClick={stopCamera}
               style={{
@@ -106,10 +106,10 @@ const Camera = () => {
             >
               ❌ Close Camera
             </button>
-          )}
+          ) */}
 
           <a
-            href="https://www.instagram.com/priyashukla60413"
+            href="https://www.instagram.com/"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -178,7 +178,7 @@ const Camera = () => {
             🎂 OLD Birthday WEBSITE
           </a>
           <a
-            href="https://priyahbd.netlify.app"
+            href="https://hbdp.netlify.app/"
             target="_blank"
             rel="noopener noreferrer"
             style={{
